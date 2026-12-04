@@ -8,8 +8,9 @@
     "start": "node --env-file=.env src/server.js",
     "dev": "node src/server.js",
     "test": "vitest run",
-    "test:watch": "vitest"
-  },
+    "test:watch": "vitest",
+    "architecture:check": "depcruise src --config .dependency-cruiser.cjs",
+    "architecture:graph": "depcruise src --config .dependency-cruiser.cjs --output-type dot --output-to docs/dependency-graph.dot"  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Hermu2515/CineStar.git"
@@ -30,6 +31,7 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "dependency-cruiser": "^18.9.0",
     "vitest": "^5.1.1"
   }
 }

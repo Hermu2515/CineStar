@@ -1,0 +1,101 @@
+strict digraph "dependency-cruiser output"{
+    rankdir="LR" splines="true" overlap="false" nodesep="0.16" ranksep="0.18" fontname="Helvetica-bold" fontsize="9" style="rounded,bold,filled" fillcolor="#ffffff" compound="true"
+    node [shape="box" style="rounded, filled" height="0.2" color="black" fillcolor="#ffffcc" fontcolor="black" fontname="Helvetica" fontsize="9"]
+    edge [arrowhead="normal" arrowsize="0.6" penwidth="2.0" color="#00000033" fontname="Helvetica" fontsize="9"]
+
+    "crypto" [label=<crypto> tooltip="crypto" URL="https://nodejs.org/api/crypto.html" color="grey" fontcolor="grey"]
+    subgraph "cluster_dotenv" {label="dotenv" "dotenv/config" [label=<config> tooltip="config" ] }
+    "fs" [label=<fs> tooltip="fs" URL="https://nodejs.org/api/fs.html" color="grey" fontcolor="grey"]
+    "node:test" [label=<node:test> tooltip="node:test" URL="https://nodejs.org/api/node:test.html" color="grey" fontcolor="grey"]
+    subgraph "cluster_node_modules" {label="node_modules" subgraph "cluster_node_modules/bcrypt" {label="bcrypt" "node_modules/bcrypt/bcrypt.js" [label=<bcrypt.js> tooltip="bcrypt.js" URL="https://www.npmjs.com/package/bcrypt" shape="folder" fillcolor="#c40b0a1a" fontcolor="#c40b0a"] } }
+    subgraph "cluster_node_modules" {label="node_modules" subgraph "cluster_node_modules/express" {label="express" "node_modules/express/index.js" [label=<index.js> tooltip="index.js" URL="https://www.npmjs.com/package/express" shape="folder" fillcolor="#c40b0a1a" fontcolor="#c40b0a"] } }
+    subgraph "cluster_node_modules" {label="node_modules" subgraph "cluster_node_modules/jsonwebtoken" {label="jsonwebtoken" "node_modules/jsonwebtoken/index.js" [label=<index.js> tooltip="index.js" URL="https://www.npmjs.com/package/jsonwebtoken" shape="folder" fillcolor="#c40b0a1a" fontcolor="#c40b0a"] } }
+    subgraph "cluster_node_modules" {label="node_modules" subgraph "cluster_node_modules/pg" {label="pg" subgraph "cluster_node_modules/pg/lib" {label="lib" "node_modules/pg/lib/index.js" [label=<index.js> tooltip="index.js" URL="https://www.npmjs.com/package/pg" shape="folder" fillcolor="#c40b0a1a" fontcolor="#c40b0a"] } } }
+    "path" [label=<path> tooltip="path" URL="https://nodejs.org/api/path.html" color="grey" fontcolor="grey"]
+    subgraph "cluster_src" {label="src" "src/app.js" [label=<app.js> tooltip="app.js" URL="src/app.js" ] }
+    "src/app.js" -> "src/application/CancelReservaService.js"
+    "src/app.js" -> "src/application/ConfirmReservaService.js"
+    "src/app.js" -> "src/application/CreateFuncionService.js"
+    "src/app.js" -> "src/application/CreatePeliculaService.js"
+    "src/app.js" -> "src/application/CreateReservaService.js"
+    "src/app.js" -> "src/application/GetUsuarioService.js"
+    "src/app.js" -> "src/application/ListFuncionesService.js"
+    "src/app.js" -> "src/application/ListMisReservasService.js"
+    "src/app.js" -> "src/application/ListPeliculasService.js"
+    "src/app.js" -> "src/application/LoginUserService.js"
+    "src/app.js" -> "src/application/RegisterUserService.js"
+    "src/app.js" -> "src/persistence/PostgresFuncionRepository.js"
+    "src/app.js" -> "src/persistence/PostgresPeliculaRepository.js"
+    "src/app.js" -> "src/persistence/PostgresReservaRepository.js"
+    "src/app.js" -> "src/persistence/PostgresUsuarioRepository.js"
+    "src/app.js" -> "src/presentation/AuthController.js"
+    "src/app.js" -> "src/presentation/authMiddleware.js"
+    "src/app.js" -> "src/presentation/authRoutes.js"
+    "src/app.js" -> "src/presentation/errorHandler.js"
+    "src/app.js" -> "src/presentation/FuncionController.js"
+    "src/app.js" -> "src/presentation/funcionRoutes.js"
+    "src/app.js" -> "src/presentation/PeliculaController.js"
+    "src/app.js" -> "src/presentation/peliculaRoutes.js"
+    "src/app.js" -> "src/presentation/ReservaController.js"
+    "src/app.js" -> "src/presentation/reservaRoutes.js"
+    "src/app.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    "src/app.js" -> "fs" [style="dashed" penwidth="1.0"]
+    "src/app.js" -> "path" [style="dashed" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/CancelReservaService.js" [label=<CancelReservaService.js> tooltip="CancelReservaService.js" URL="src/application/CancelReservaService.js" ] } }
+    "src/application/CancelReservaService.js" -> "src/application/errors.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/ConfirmReservaService.js" [label=<ConfirmReservaService.js> tooltip="ConfirmReservaService.js" URL="src/application/ConfirmReservaService.js" ] } }
+    "src/application/ConfirmReservaService.js" -> "src/application/errors.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/CreateFuncionService.js" [label=<CreateFuncionService.js> tooltip="CreateFuncionService.js" URL="src/application/CreateFuncionService.js" ] } }
+    "src/application/CreateFuncionService.js" -> "src/application/errors.js"
+    "src/application/CreateFuncionService.js" -> "crypto" [style="dashed" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/CreatePeliculaService.js" [label=<CreatePeliculaService.js> tooltip="CreatePeliculaService.js" URL="src/application/CreatePeliculaService.js" ] } }
+    "src/application/CreatePeliculaService.js" -> "src/application/errors.js"
+    "src/application/CreatePeliculaService.js" -> "crypto" [style="dashed" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/CreateReservaService.js" [label=<CreateReservaService.js> tooltip="CreateReservaService.js" URL="src/application/CreateReservaService.js" ] } }
+    "src/application/CreateReservaService.js" -> "src/application/errors.js"
+    "src/application/CreateReservaService.js" -> "crypto" [style="dashed" penwidth="1.0"]
+    "src/application/CreateReservaService.js" -> "node:test" [style="dashed" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/GetUsuarioService.js" [label=<GetUsuarioService.js> tooltip="GetUsuarioService.js" URL="src/application/GetUsuarioService.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/ListFuncionesService.js" [label=<ListFuncionesService.js> tooltip="ListFuncionesService.js" URL="src/application/ListFuncionesService.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/ListMisReservasService.js" [label=<ListMisReservasService.js> tooltip="ListMisReservasService.js" URL="src/application/ListMisReservasService.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/ListPeliculasService.js" [label=<ListPeliculasService.js> tooltip="ListPeliculasService.js" URL="src/application/ListPeliculasService.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/LoginUserService.js" [label=<LoginUserService.js> tooltip="LoginUserService.js" URL="src/application/LoginUserService.js" ] } }
+    "src/application/LoginUserService.js" -> "src/application/errors.js"
+    "src/application/LoginUserService.js" -> "node_modules/bcrypt/bcrypt.js" [penwidth="1.0"]
+    "src/application/LoginUserService.js" -> "node_modules/jsonwebtoken/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/RegisterUserService.js" [label=<RegisterUserService.js> tooltip="RegisterUserService.js" URL="src/application/RegisterUserService.js" ] } }
+    "src/application/RegisterUserService.js" -> "src/application/errors.js"
+    "src/application/RegisterUserService.js" -> "node_modules/bcrypt/bcrypt.js" [penwidth="1.0"]
+    "src/application/RegisterUserService.js" -> "crypto" [style="dashed" penwidth="1.0"]
+    "src/application/RegisterUserService.js" -> "path" [style="dashed" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/errors.js" [label=<errors.js> tooltip="errors.js" URL="src/application/errors.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/function.js" [label=<function.js> tooltip="function.js" URL="src/domain/function.js" fillcolor="#ccffcc"] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/pelicula.js" [label=<pelicula.js> tooltip="pelicula.js" URL="src/domain/pelicula.js" fillcolor="#ccffcc"] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/reserva.js" [label=<reserva.js> tooltip="reserva.js" URL="src/domain/reserva.js" fillcolor="#ccffcc"] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/usuario.js" [label=<usuario.js> tooltip="usuario.js" URL="src/domain/usuario.js" fillcolor="#ccffcc"] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/PostgresFuncionRepository.js" [label=<PostgresFuncionRepository.js> tooltip="PostgresFuncionRepository.js" URL="src/persistence/PostgresFuncionRepository.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/PostgresPeliculaRepository.js" [label=<PostgresPeliculaRepository.js> tooltip="PostgresPeliculaRepository.js" URL="src/persistence/PostgresPeliculaRepository.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/PostgresReservaRepository.js" [label=<PostgresReservaRepository.js> tooltip="PostgresReservaRepository.js" URL="src/persistence/PostgresReservaRepository.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/PostgresUsuarioRepository.js" [label=<PostgresUsuarioRepository.js> tooltip="PostgresUsuarioRepository.js" URL="src/persistence/PostgresUsuarioRepository.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/AuthController.js" [label=<AuthController.js> tooltip="AuthController.js" URL="src/presentation/AuthController.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/FuncionController.js" [label=<FuncionController.js> tooltip="FuncionController.js" URL="src/presentation/FuncionController.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/PeliculaController.js" [label=<PeliculaController.js> tooltip="PeliculaController.js" URL="src/presentation/PeliculaController.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/ReservaController.js" [label=<ReservaController.js> tooltip="ReservaController.js" URL="src/presentation/ReservaController.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/authMiddleware.js" [label=<authMiddleware.js> tooltip="authMiddleware.js" URL="src/presentation/authMiddleware.js" ] } }
+    "src/presentation/authMiddleware.js" -> "src/application/errors.js"
+    "src/presentation/authMiddleware.js" -> "node_modules/jsonwebtoken/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/authRoutes.js" [label=<authRoutes.js> tooltip="authRoutes.js" URL="src/presentation/authRoutes.js" ] } }
+    "src/presentation/authRoutes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/errorHandler.js" [label=<errorHandler.js> tooltip="errorHandler.js" URL="src/presentation/errorHandler.js" ] } }
+    "src/presentation/errorHandler.js" -> "src/application/errors.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/funcionRoutes.js" [label=<funcionRoutes.js> tooltip="funcionRoutes.js" URL="src/presentation/funcionRoutes.js" ] } }
+    "src/presentation/funcionRoutes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/peliculaRoutes.js" [label=<peliculaRoutes.js> tooltip="peliculaRoutes.js" URL="src/presentation/peliculaRoutes.js" ] } }
+    "src/presentation/peliculaRoutes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/reservaRoutes.js" [label=<reservaRoutes.js> tooltip="reservaRoutes.js" URL="src/presentation/reservaRoutes.js" ] } }
+    "src/presentation/reservaRoutes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" "src/server.js" [label=<server.js> tooltip="server.js" URL="src/server.js" ] }
+    "src/server.js" -> "src/app.js"
+    "src/server.js" -> "dotenv/config"
+    "src/server.js" -> "node_modules/pg/lib/index.js" [penwidth="1.0"]
+}

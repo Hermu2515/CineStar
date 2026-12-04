@@ -49,5 +49,5 @@ Usuario: superadmin@cinestar.com/tokenadmin
 7 Confirmar Reserva y Consultar Historial
 Método: PATCH http://localhost:3000/api/reservas/ID_RESERVA/confirmar
 Usuario: ana@correo.com/token
-Método: GET http://localhost:3000/api//reservas/mias
+Método: GET http://localhost:3000/api/reservas/mias
 Usuario: ana@correo.com/token
