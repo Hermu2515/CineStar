@@ -4,13 +4,14 @@
   "private": true,
   "description": "La aplicación de cine más rápida y segura que existe",
   "main": "src/server.js",
-  "scripts": {
+"scripts": {
     "start": "node --env-file=.env src/server.js",
-    "dev": "node src/server.js",
+    "dev": "node --watch --env-file=.env src/server.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "architecture:check": "depcruise src --config .dependency-cruiser.cjs",
-    "architecture:graph": "depcruise src --config .dependency-cruiser.cjs --output-type dot --output-to docs/dependency-graph.dot"  },
+    "architecture:graph": "depcruise src --config .dependency-cruiser.cjs --output-type dot --output-to docs/dependency-graph.dot"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Hermu2515/CineStar.git"
