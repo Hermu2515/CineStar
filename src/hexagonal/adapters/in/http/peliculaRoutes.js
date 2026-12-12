@@ -1,11 +1,14 @@
 import { Router } from 'express';
 
-export function createPeliculaHexagonalRoutes(controller) {
+/**
+ * @param {import('./PeliculaHttpController.js').PeliculaHttpController} controller
+ * @param {import('express').RequestHandler[]} [adminMiddlewares]
+ */
+export function createPeliculaHexagonalRoutes(controller, adminMiddlewares = []) {
   const router = Router();
 
-  router.get('/peliculas', (request, response, next) => {
-    void controller.list(request, response, next);
-  });
+  router.get('/peliculas', controller.list);
+  router.post('/peliculas', ...adminMiddlewares, controller.create);
 
   return router;
 }
