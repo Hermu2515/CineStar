@@ -1,10 +1,17 @@
 import { InvalidPeliculaDomainError } from '../../../domain/pelicula.js';
 import { ConflictError, ForbiddenError, NotFoundError, UnauthorizedError, ValidationError} from '../../../application/error/errors.js';
+import { InvalidUsuarioDomainError } from '../../../domain/usuario.js';
+import { InvalidFuncionDomainError } from '../../../domain/funcion.js';
 export function errorHandler(error, _request, response, _next) {
   if (error instanceof SyntaxError && error.status === 400 && 'body' in error) {
     return response.status(400).json({ error: 'El cuerpo de la petición no es un JSON válido.' });
   }
-  if (error instanceof ValidationError || error instanceof InvalidPeliculaDomainError) {
+  if (
+    error instanceof ValidationError ||
+    error instanceof InvalidPeliculaDomainError ||
+    error instanceof InvalidUsuarioDomainError ||
+    error instanceof InvalidFuncionDomainError
+  ) {
     return response.status(400).json({ error: error.message });
   }
   if (error instanceof UnauthorizedError) {
