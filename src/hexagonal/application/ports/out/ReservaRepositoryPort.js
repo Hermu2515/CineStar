@@ -1,15 +1,15 @@
 /**
- * @typedef {Object} ReservaResumen
- * @property {string} id
- * @property {string} funcionId
- * @property {'BLOQUEADA' | 'CONFIRMADA' | 'CANCELADA'} estado
- * @property {string[]} asientos
- * @property {Date} expiraEn
+ * @typedef {import('../../../domain/reserva.js').Reserva} Reserva
  */
 
 /**
  * @typedef {Object} ReservaRepositoryPort
- * @property {() => Promise<ReservaResumen[]>} findAll
+ * @property {(reserva: Reserva) => Promise<Reserva>} create
+ * @property {() => Promise<Reserva[]>} findAll
+ * @property {(id: string) => Promise<Reserva | null>} findById
+ * @property {(usuarioId: string) => Promise<Reserva[]>} findByUsuarioId
+ * @property {(id: string) => Promise<Reserva | null>} confirm
+ * @property {(id: string) => Promise<boolean>} deleteById
  */
 
 export {};
