@@ -46,3 +46,14 @@ CREATE TABLE IF NOT EXISTS reserva_asientos (
   asiento VARCHAR(10) NOT NULL,
   PRIMARY KEY (reserva_id, asiento)
 );
+
+CREATE TABLE IF NOT EXISTS notificaciones (
+  id UUID PRIMARY KEY,
+  tipo VARCHAR(40) NOT NULL,
+  estado VARCHAR(10) NOT NULL CHECK(estado in ('OK', 'ERROR')),
+  mensaje TEXT NOT NULL,
+  entidad_tipo VARCHAR(20) CHECK(entidad_tipo in ('RESERVA', 'PELICULA', 'FUNCION')),
+  entidad_id UUID,
+  usuario_id UUID REFERENCES usuarios(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

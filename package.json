@@ -5,8 +5,8 @@
   "description": "La aplicación de cine más rápida y segura que existe",
   "main": "src/hexagonal/server.js",
   "scripts": {
-    "start": "node --env-file-if-exists=.env src/hexagonal/server.js",
-    "dev": "node --watch --env-file-if-exists=.env src/hexagonal/server.js",
+    "start": "node --env-file-if-exists=.env src/modular-hexagonal/main.js",
+    "dev": "node --watch --env-file-if-exists=.env src/modular-hexagonal/main.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "architecture:check": "depcruise src/hexagonal --config .dependency-cruiser.cjs",
