@@ -3,14 +3,14 @@
   "version": "1.1.0",
   "private": true,
   "description": "La aplicación de cine más rápida y segura que existe",
-  "main": "src/hexagonal/server.js",
+  "main": "src/modular-hexagonal/main.js",
   "scripts": {
     "start": "node --env-file-if-exists=.env src/modular-hexagonal/main.js",
     "dev": "node --watch --env-file-if-exists=.env src/modular-hexagonal/main.js",
     "test": "vitest run",
     "test:watch": "vitest",
-    "architecture:check": "depcruise src/hexagonal --config .dependency-cruiser.cjs",
-    "architecture:graph": "depcruise src/hexagonal --config .dependency-cruiser.cjs --output-type dot --output-to docs/dependency-graph.dot"
+    "architecture:check": "depcruise src/modular-hexagonal --config .dependency-cruiser.cjs",
+    "architecture:graph": "depcruise src/modular-hexagonal --config .dependency-cruiser.cjs --output-type dot --output-to docs/dependency-graph.dot"
   },
   "repository": {
     "type": "git",
